@@ -46,7 +46,7 @@
         body {
             font-family: 'Montserrat', sans-serif;
             background-color: #05070c;
-            /* Disable text selection to prevent copying */
+            /* Mematikan seleksi teks agar tidak mengganggu interaksi sentuh */
             -webkit-user-select: none;
             -moz-user-select: none;
             -ms-user-select: none;
@@ -79,9 +79,69 @@
             border-radius: 50%;
             pointer-events: none;
         }
+
+        /* === SISTEM KLIK & SENTUH HP ULTRA-RESPONSIF === */
+        /* Mematikan total kotak sorotan default bawaan browser mobile */
+        * {
+            -webkit-tap-highlight-color: transparent !important;
+            -webkit-tap-highlight-color: rgba(0,0,0,0) !important;
+            outline: none !important;
+        }
+
+        /* Mematikan outline fokus saat elemen diklik aktif */
+        a:focus, button:focus, .custom-btn:focus,
+        a:active, button:active, .custom-btn:active,
+        a:focus-visible, button:focus-visible, .custom-btn:focus-visible {
+            outline: none !important;
+            box-shadow: none !important;
+        }
+
+        /* Gaya Utama Elemen Interaktif */
+        .custom-btn {
+            position: relative;
+            overflow: hidden;
+            transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+        }
+
+        /* Kotak Abu-abu Menyala saat Ditekan (Overlay) */
+        .custom-btn::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-color: rgba(100, 116, 139, 0.45); /* Abu-abu Slate Transparan Menyala */
+            opacity: 0;
+            transition: opacity 0.05s ease; /* Menyala secara instan */
+            pointer-events: none;
+            border-radius: inherit;
+            z-index: 50;
+        }
+
+        /* Status Aktif Ketika Ditekan */
+        .custom-btn.is-pressed::after {
+            opacity: 1;
+        }
+
+        /* Animasi Transisi Halus Kartu Kredit */
+        .credit-card {
+            transition: opacity 300ms cubic-bezier(0.4, 0, 0.2, 1), transform 300ms cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: opacity, transform;
+        }
+
+        /* Efek Hover Hanya Berlaku di Desktop (Mencegah Tombol Terbakar/Stuck di HP) */
+        @media (hover: hover) {
+            .custom-btn:hover {
+                background-color: rgba(30, 41, 59, 0.6) !important;
+                border-color: rgba(99, 102, 241, 0.4) !important;
+                color: #ffffff !important;
+            }
+            .custom-btn:hover svg {
+                color: #ffffff !important;
+                fill: currentColor;
+            }
+        }
     </style>
 </head>
-<body class="text-slate-100 min-h-screen relative overflow-x-hidden flex flex-col justify-between">
+<body class="text-slate-100 min-h-screen relative overflow-x-hidden flex flex-col justify-between" ontouchstart="">
 
     <!-- Dinamis Animasi Bintang di Latar Belakang -->
     <div id="starfield" class="absolute inset-0 z-0 overflow-hidden opacity-40"></div>
@@ -96,7 +156,7 @@
     <header class="w-full max-w-6xl mx-auto px-6 py-6 z-10 flex justify-between items-center">
         <div class="flex items-center space-x-3">
             <div class="w-10 h-10 rounded-full bg-indigo-600/10 border border-indigo-500/20 flex items-center justify-center overflow-hidden">
-                <!-- Logo Terbaru Auraphone Records (Dipotong Bulat Sempurna) -->
+                <!-- Logo Terbaru Auraphone Records -->
                 <img src="https://lh3.googleusercontent.com/d/1ZwCzR-VGkyKaFi-1jSThtVR4XVFlIRUC" alt="Auraphone Records Logo" class="w-full h-full object-cover">
             </div>
             <span class="font-bold tracking-wider text-sm text-indigo-200">Auraphone Records</span>
@@ -115,249 +175,253 @@
                 <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> <span data-key="hero-badge">Penghargaan & Apresiasi Karya</span>
             </div>
             
-            <!-- Elemen Interaktif Kesatuan Cover Album, Judul, dan Subjudul -->
+            <!-- Elemen Interaktif Kesatuan Cover Album, Judul, dan Subjudul (Tanpa animasi Pop Out) -->
             <a href="https://www.coldplay.com/song/a-sky-full-of-stars-2/" target="_blank" rel="noopener noreferrer" 
-               class="inline-flex flex-col items-center p-6 md:p-8 rounded-3xl border border-transparent hover:border-slate-800/60 hover:bg-slate-800/30 transition-all duration-300 group cursor-pointer max-w-2xl">
+               class="custom-btn flex flex-col items-center p-6 md:p-8 rounded-3xl border border-slate-800/40 bg-slate-900/10 max-w-2xl">
                 <!-- Foto Cover Album Ghost Stories -->
-                <div class="mb-6 overflow-hidden rounded-2xl border border-indigo-500/20 shadow-lg shadow-indigo-500/10 group-hover:shadow-indigo-500/30 group-hover:border-indigo-400/40 transition-all duration-500">
+                <div class="mb-6 overflow-hidden rounded-2xl border border-indigo-500/20 shadow-lg shadow-indigo-500/10 transition-all duration-500">
                     <img src="https://lh3.googleusercontent.com/d/1njzVf97WVeD5AVuS4-B4iQg29lu82EQZ" 
                          alt="Ghost Stories Album Cover" 
-                         class="w-36 h-36 md:w-44 md:h-44 object-cover transition-transform duration-500 group-hover:scale-105">
+                         class="w-36 h-36 md:w-44 md:h-44 object-cover">
                 </div>
                 <h1 class="text-4xl md:text-6xl font-extrabold tracking-tight bg-gradient-to-r from-white via-indigo-200 to-indigo-400 bg-clip-text text-transparent mb-2">
                     A Sky Full of Stars
                 </h1>
                 <!-- Nama Album -->
-                <p class="text-sm md:text-base font-bold tracking-[0.25em] text-indigo-300/80 uppercase mb-5 transition-colors duration-300 group-hover:text-indigo-200">GHOST STORIES</p>
+                <p class="text-sm md:text-base font-bold tracking-[0.25em] text-indigo-300/80 uppercase mb-5">GHOST STORIES</p>
             </a>
 
             <!-- Coldplay Link YouTube -->
             <div class="inline-flex items-center justify-center mb-2 mt-4">
                 <a href="https://youtube.com/@coldplay?si=pllccbmv7iABDGFv" target="_blank" rel="noopener noreferrer" 
-                   class="inline-flex items-center gap-3 px-4 py-2 rounded-full border border-transparent hover:border-slate-800 hover:bg-slate-800/50 transition-all duration-300 group cursor-pointer">
-                    <img src="https://lh3.googleusercontent.com/d/1aecQDjNFNJ4RjmbAFKXklLD9tC92a4xo" alt="Coldplay Profile" class="w-8 h-8 rounded-full object-cover border border-indigo-500/30 shadow-md group-hover:border-indigo-400/50 transition-colors">
+                   class="custom-btn inline-flex items-center gap-3 px-5 py-2.5 rounded-full border border-slate-800/80 bg-slate-900/40 cursor-pointer">
+                    <img src="https://lh3.googleusercontent.com/d/1aecQDjNFNJ4RjmbAFKXklLD9tC92a4xo" alt="Coldplay Profile" class="w-8 h-8 rounded-full object-cover border border-indigo-500/30 shadow-md">
                     <div class="flex items-start">
-                        <span class="text-lg md:text-xl text-indigo-200 group-hover:text-white font-medium tracking-wide transition-colors">Coldplay</span>
-                        <img src="https://lh3.googleusercontent.com/d/1ipWgRtl5upz8Hoe5FwjmimWGaQ2CVX0T" alt="Music Note" class="w-3 h-3 object-contain ml-1 mt-0.5 opacity-75 group-hover:opacity-100 transition-opacity">
+                        <span class="text-lg md:text-xl text-indigo-200 font-medium tracking-wide">Coldplay</span>
+                        <img src="https://lh3.googleusercontent.com/d/1ipWgRtl5upz8Hoe5FwjmimWGaQ2CVX0T" alt="Music Note" class="w-3 h-3 object-contain ml-1 mt-0.5 opacity-75">
                     </div>
                 </a>
             </div>
             <p data-key="hero-desc" class="text-xs md:text-sm text-slate-400 max-w-2xl mx-auto leading-relaxed px-4">
-                Halaman ini dibuat khusus untuk memberikan apresiasi setinggi-tingginya kepada Coldplay dan segenap tim produksi atas karya luar biasa ini yang digunakan di dalam video YouTube saya (<a href="https://youtu.be/BkeeFzNUhVg?si=__6SXCxrdSPejEyn" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-0.5 rounded-full bg-slate-900/0 hover:bg-slate-800/80 hover:text-white border border-transparent hover:border-slate-800/40 transition-all duration-200 text-indigo-300 font-medium">Happy New Year 2026</a> - <a href="https://youtube.com/@griyasuryaindahrecords-rw19?si=UC0EM0PELHR0ISsC" target="_blank" rel="noopener noreferrer" class="inline-block px-2.5 py-0.5 rounded-full bg-slate-900/0 hover:bg-slate-800/80 hover:text-white border border-transparent hover:border-slate-800/40 transition-all duration-200 text-indigo-300 font-medium">@griyasuryaindahrecords-rw19</a>).
+                Halaman ini dibuat khusus untuk memberikan apresiasi setinggi-tingginya kepada Coldplay dan segenap tim produksi atas karya luar biasa ini yang digunakan di dalam video YouTube saya (<a href="https://youtu.be/BkeeFzNUhVg?si=__6SXCxrdSPejEyn" target="_blank" rel="noopener noreferrer" class="custom-btn inline-block px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-800 text-indigo-300 font-medium">Happy New Year 2026</a> - <a href="https://youtube.com/@griyasuryaindahrecords-rw19?si=UC0EM0PELHR0ISsC" target="_blank" rel="noopener noreferrer" class="custom-btn inline-block px-2.5 py-0.5 rounded-full bg-slate-950/80 border border-slate-800 text-indigo-300 font-medium">@griyasuryaindahrecords-rw19</a>).
             </p>
         </section>
 
-        <!-- Dynamic Filter -->
-        <div class="flex flex-wrap justify-center gap-2 mb-10 px-2" id="filter-container">
-            <button onclick="filterCredits('all')" data-key="btn-all" class="filter-btn active px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-indigo-600 text-white shadow-lg shadow-indigo-600/20">
-                Semua Kredit
-            </button>
-            <button onclick="filterCredits('writers')" data-key="btn-writers" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
-                Penulis (Writers)
-            </button>
-            <button onclick="filterCredits('producers')" data-key="btn-producers" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
-                Produser (Producers)
-            </button>
-            <button onclick="filterCredits('musicians')" data-key="btn-musicians" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
-                Musisi & Vokal
-            </button>
-            <button onclick="filterCredits('engineers')" data-key="btn-engineers" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
-                Audio & Teknis
-            </button>
-            <button onclick="filterCredits('programmers')" data-key="btn-programmers" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
-                Programmer
-            </button>
-            <button onclick="filterCredits('assistants')" data-key="btn-assistants" class="filter-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
-                Asisten
-            </button>
-        </div>
-
-        <!-- Grid Kredit Perkelompok -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="credits-grid">
+        <!-- AREA KREDIT (Dibungkus dengan offset khusus untuk scroll engine) -->
+        <div id="credits-section" class="scroll-mt-24">
             
-            <!-- KELOMPOK 1: WRITERS -->
-            <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="writers">
-                <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
-                            <i data-lucide="pen-tool" class="w-4 h-4"></i>
-                        </div>
-                        <h3 data-key="cat-writers-title" class="font-bold text-sm tracking-widest text-slate-200">WRITERS (PENULIS)</h3>
-                    </div>
-                    <span data-key="cat-writers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">Lirik & Musik</span>
-                </div>
-                <ul class="space-y-2 text-sm text-slate-300">
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Avicii</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Chris Martin</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Guy Berryman</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Jonny Buckland</span></li>
-                    <li class="flex justify-between py-1"><span class="font-medium">Will Champion</span></li>
-                </ul>
+            <!-- Dynamic Filter -->
+            <div class="flex flex-wrap justify-center gap-2 mb-10 px-2" id="filter-container">
+                <button onclick="filterCredits('all')" data-key="btn-all" class="filter-btn active custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-indigo-600 text-white shadow-lg shadow-indigo-600/20">
+                    Semua Kredit
+                </button>
+                <button onclick="filterCredits('writers')" data-key="btn-writers" class="filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
+                    Penulis (Writers)
+                </button>
+                <button onclick="filterCredits('producers')" data-key="btn-producers" class="filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
+                    Produser (Producers)
+                </button>
+                <button onclick="filterCredits('musicians')" data-key="btn-musicians" class="filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
+                    Musisi & Vokal
+                </button>
+                <button onclick="filterCredits('engineers')" data-key="btn-engineers" class="filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
+                    Audio & Teknis
+                </button>
+                <button onclick="filterCredits('programmers')" data-key="btn-programmers" class="filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
+                    Programmer
+                </button>
+                <button onclick="filterCredits('assistants')" data-key="btn-assistants" class="filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700">
+                    Asisten
+                </button>
             </div>
 
-            <!-- KELOMPOK 2: PRODUCERS -->
-            <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="producers">
-                <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
-                            <i data-lucide="sliders" class="w-4 h-4"></i>
+            <!-- Grid Kredit Perkelompok -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6" id="credits-grid">
+                
+                <!-- KELOMPOK 1: WRITERS -->
+                <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="writers">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400">
+                                <i data-lucide="pen-tool" class="w-4 h-4"></i>
+                            </div>
+                            <h3 data-key="cat-writers-title" class="font-bold text-sm tracking-widest text-slate-200">WRITERS (PENULIS)</h3>
                         </div>
-                        <h3 data-key="cat-producers-title" class="font-bold text-sm tracking-widest text-slate-200">PRODUCERS (PRODUSER)</h3>
+                        <span data-key="cat-writers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/20">Lirik & Musik</span>
                     </div>
-                    <span data-key="cat-producers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold border border-indigo-500/20">Produksi</span>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Avicii</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Chris Martin</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Guy Berryman</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Jonny Buckland</span></li>
+                        <li class="flex justify-between py-1"><span class="font-medium">Will Champion</span></li>
+                    </ul>
                 </div>
-                <ul class="space-y-2 text-sm text-slate-300">
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Chris Martin</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Daniel Green</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Guy Berryman</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Jonny Buckland</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Paul Epworth</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Rik Simpson</span></li>
-                    <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Tim Bergling <span class="text-[10px] text-indigo-300">(Avicii)</span></span></li>
-                    <li class="flex justify-between py-1"><span class="font-medium">Will Champion</span></li>
-                </ul>
-            </div>
 
-            <!-- KELOMPOK 3: MUSICIANS & VOCALISTS -->
-            <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="musicians">
-                <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400">
-                            <i data-lucide="mic-2" class="w-4 h-4"></i>
+                <!-- KELOMPOK 2: PRODUCERS -->
+                <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="producers">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400">
+                                <i data-lucide="sliders" class="w-4 h-4"></i>
+                            </div>
+                            <h3 data-key="cat-producers-title" class="font-bold text-sm tracking-widest text-slate-200">PRODUCERS (PRODUSER)</h3>
                         </div>
-                        <h3 data-key="cat-musicians-title" class="font-bold text-sm tracking-widest text-slate-200">PERFORMERS (MUSISI)</h3>
+                        <span data-key="cat-producers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 font-bold border border-indigo-500/20">Produksi</span>
                     </div>
-                    <span data-key="cat-musicians-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-400 font-bold border border-pink-500/20">Instrumen & Vokal</span>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Chris Martin</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Daniel Green</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Guy Berryman</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Jonny Buckland</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Paul Epworth</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Rik Simpson</span></li>
+                        <li class="flex justify-between py-1 border-b border-slate-900/50"><span class="font-medium">Tim Bergling <span class="text-[10px] text-indigo-300">(Avicii)</span></span></li>
+                        <li class="flex justify-between py-1"><span class="font-medium">Will Champion</span></li>
+                    </ul>
                 </div>
-                <ul class="space-y-3 text-sm text-slate-300">
-                    <li class="border-b border-slate-900/50 pb-2">
-                        <span class="font-bold text-white block">Chris Martin</span>
-                        <span class="text-xs text-slate-400">Guitar, Keyboards, Vocals</span>
-                    </li>
-                    <li class="border-b border-slate-900/50 pb-2">
-                        <span class="font-bold text-white block">Guy Berryman</span>
-                        <span class="text-xs text-slate-400">Guitar, Keyboards</span>
-                    </li>
-                    <li class="border-b border-slate-900/50 pb-2">
-                        <span class="font-bold text-white block">Jonny Buckland</span>
-                        <span class="text-xs text-slate-400">Guitar, Keyboards</span>
-                    </li>
-                    <li class="pb-1">
-                        <span class="font-bold text-white block">Will Champion</span>
-                        <span class="text-xs text-slate-400">Drums, Percussion, Synthesizer, Vocals</span>
-                    </li>
-                </ul>
-            </div>
 
-            <!-- KELOMPOK 4: AUDIO ENGINEERS & MASTERING -->
-            <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="engineers">
-                <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
-                            <i data-lucide="disc" class="w-4 h-4"></i>
+                <!-- KELOMPOK 3: MUSICIANS & VOCALISTS -->
+                <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="musicians">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-pink-500/10 border border-pink-500/20 flex items-center justify-center text-pink-400">
+                                <i data-lucide="mic-2" class="w-4 h-4"></i>
+                            </div>
+                            <h3 data-key="cat-musicians-title" class="font-bold text-sm tracking-widest text-slate-200">PERFORMERS (MUSISI)</h3>
                         </div>
-                        <h3 data-key="cat-engineers-title" class="font-bold text-sm tracking-widest text-slate-200">TEKNIS & AUDIO</h3>
+                        <span data-key="cat-musicians-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-pink-500/10 text-pink-400 font-bold border border-pink-500/20">Instrumen & Vokal</span>
                     </div>
-                    <span data-key="cat-engineers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 font-bold border border-sky-500/20">Engineering</span>
+                    <ul class="space-y-3 text-sm text-slate-300">
+                        <li class="border-b border-slate-900/50 pb-2">
+                            <span class="font-bold text-white block">Chris Martin</span>
+                            <span class="text-xs text-slate-400">Guitar, Keyboards, Vocals</span>
+                        </li>
+                        <li class="border-b border-slate-900/50 pb-2">
+                            <span class="font-bold text-white block">Guy Berryman</span>
+                            <span class="text-xs text-slate-400">Guitar, Keyboards</span>
+                        </li>
+                        <li class="border-b border-slate-900/50 pb-2">
+                            <span class="font-bold text-white block">Jonny Buckland</span>
+                            <span class="text-xs text-slate-400">Guitar, Keyboards</span>
+                        </li>
+                        <li class="pb-1">
+                            <span class="font-bold text-white block">Will Champion</span>
+                            <span class="text-xs text-slate-400">Drums, Percussion, Synthesizer, Vocals</span>
+                        </li>
+                    </ul>
                 </div>
-                <ul class="space-y-2 text-sm text-slate-300">
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Mark Stent</span>
-                        <span class="text-xs text-slate-400 text-right">Engineer, Mixer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Ted Jensen</span>
-                        <span class="text-xs text-slate-400 text-right">Engineer, Masterer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Geoff Swan</span>
-                        <span class="text-xs text-slate-400 text-right">Engineer, Asst. Mixer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Chris Owens</span>
-                        <span class="text-xs text-slate-400 text-right">Additional Engineer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Jaime Sickora</span>
-                        <span class="text-xs text-slate-400 text-right">Additional Engineer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Joe Visciano</span>
-                        <span class="text-xs text-slate-400 text-right">Additional Engineer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Matt Wiggins</span>
-                        <span class="text-xs text-slate-400 text-right">Engineer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1">
-                        <span class="font-medium">Olga Fitzroy</span>
-                        <span class="text-xs text-slate-400 text-right">Engineer</span>
-                    </li>
-                </ul>
-            </div>
 
-            <!-- KELOMPOK 5: PROGRAMMERS -->
-            <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="programmers">
-                <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
-                            <i data-lucide="cpu" class="w-4 h-4"></i>
+                <!-- KELOMPOK 4: AUDIO ENGINEERS & MASTERING -->
+                <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="engineers">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-sky-500/10 border border-sky-500/20 flex items-center justify-center text-sky-400">
+                                <i data-lucide="disc" class="w-4 h-4"></i>
+                            </div>
+                            <h3 data-key="cat-engineers-title" class="font-bold text-sm tracking-widest text-slate-200">TEKNIS & AUDIO</h3>
                         </div>
-                        <h3 data-key="cat-programmers-title" class="font-bold text-sm tracking-widest text-slate-200">PROGRAMMERS</h3>
+                        <span data-key="cat-engineers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-sky-500/10 text-sky-400 font-bold border border-sky-500/20">Engineering</span>
                     </div>
-                    <span data-key="cat-programmers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 font-bold border border-amber-500/20">Programming</span>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Mark Stent</span>
+                            <span class="text-xs text-slate-400 text-right">Engineer, Mixer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Ted Jensen</span>
+                            <span class="text-xs text-slate-400 text-right">Engineer, Masterer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Geoff Swan</span>
+                            <span class="text-xs text-slate-400 text-right">Engineer, Asst. Mixer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Chris Owens</span>
+                            <span class="text-xs text-slate-400 text-right">Additional Engineer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Jaime Sickora</span>
+                            <span class="text-xs text-slate-400 text-right">Additional Engineer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Joe Visciano</span>
+                            <span class="text-xs text-slate-400 text-right">Additional Engineer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Matt Wiggins</span>
+                            <span class="text-xs text-slate-400 text-right">Engineer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1">
+                            <span class="font-medium">Olga Fitzroy</span>
+                            <span class="text-xs text-slate-400 text-right">Engineer</span>
+                        </li>
+                    </ul>
                 </div>
-                <ul class="space-y-2 text-sm text-slate-300">
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Daniel Green</span>
-                        <span class="text-xs text-slate-400">Programmer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Paul Epworth</span>
-                        <span class="text-xs text-slate-400 text-right">Drum Programmer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
-                        <span class="font-medium">Rik Simpson</span>
-                        <span class="text-xs text-slate-400">Programmer</span>
-                    </li>
-                    <li class="flex justify-between items-center py-1">
-                        <span class="font-medium">Tim Bergling <span class="text-[10px] text-indigo-300">(Avicii)</span></span>
-                        <span class="text-xs text-slate-400">Programmer</span>
-                    </li>
-                </ul>
-            </div>
 
-            <!-- KELOMPOK 6: ASSISTANTS -->
-            <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="assistants">
-                <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
-                    <div class="flex items-center space-x-3">
-                        <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
-                            <i data-lucide="users" class="w-4 h-4"></i>
+                <!-- KELOMPOK 5: PROGRAMMERS -->
+                <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="programmers">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-400">
+                                <i data-lucide="cpu" class="w-4 h-4"></i>
+                            </div>
+                            <h3 data-key="cat-programmers-title" class="font-bold text-sm tracking-widest text-slate-200">PROGRAMMERS</h3>
                         </div>
-                        <h3 data-key="cat-assistants-title" class="font-bold text-sm tracking-widest text-slate-200">ASSISTANTS (ASISTEN)</h3>
+                        <span data-key="cat-programmers-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-400 font-bold border border-amber-500/20">Programming</span>
                     </div>
-                    <span data-key="cat-assistants-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 font-bold border border-purple-500/20">Support</span>
+                    <ul class="space-y-2 text-sm text-slate-300">
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Daniel Green</span>
+                            <span class="text-xs text-slate-400">Programmer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Paul Epworth</span>
+                            <span class="text-xs text-slate-400 text-right">Drum Programmer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1 border-b border-slate-900/50">
+                            <span class="font-medium">Rik Simpson</span>
+                            <span class="text-xs text-slate-400">Programmer</span>
+                        </li>
+                        <li class="flex justify-between items-center py-1">
+                            <span class="font-medium">Tim Bergling <span class="text-[10px] text-indigo-300">(Avicii)</span></span>
+                            <span class="text-xs text-slate-400">Programmer</span>
+                        </li>
+                    </ul>
                 </div>
-                <!-- Menggunakan kolom scroll kecil jika asisten terlalu panjang untuk estetika tinggi -->
-                <div class="max-h-72 overflow-y-auto pr-1 space-y-2 text-sm text-slate-300">
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Adam Miller</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Bill Rahko</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Christian Green</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Fiona Cruickshank</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Jeff Gartenbaum</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>John Prestage</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Joseph Hartwell Jones</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Kyle Stevens</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Matt McGinn</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Mike Dean</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Neil Lambert</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Nicolas Essig</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Pablo Hernandez</span></div>
-                    <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Roxy Pope</span></div>
-                    <div class="flex justify-between py-1"><span>Tom Bailey</span></div>
-                </div>
-            </div>
 
+                <!-- KELOMPOK 6: ASSISTANTS -->
+                <div class="credit-card glass-card rounded-2xl p-6 transition-all duration-500 hover:translate-y-[-4px] hover:shadow-xl hover:shadow-indigo-500/5 group" data-category="assistants">
+                    <div class="flex items-center justify-between mb-4 border-b border-slate-800/60 pb-3">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-8 h-8 rounded-lg bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-400">
+                                <i data-lucide="users" class="w-4 h-4"></i>
+                            </div>
+                            <h3 data-key="cat-assistants-title" class="font-bold text-sm tracking-widest text-slate-200">ASSISTANTS (ASISTEN)</h3>
+                        </div>
+                        <span data-key="cat-assistants-sub" class="text-[10px] px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-400 font-bold border border-purple-500/20">Support</span>
+                    </div>
+                    <!-- Menggunakan kolom scroll kecil jika asisten terlalu panjang untuk estetika tinggi -->
+                    <div class="max-h-72 overflow-y-auto pr-1 space-y-2 text-sm text-slate-300">
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Adam Miller</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Bill Rahko</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Christian Green</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Fiona Cruickshank</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Jeff Gartenbaum</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>John Prestage</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Joseph Hartwell Jones</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Kyle Stevens</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Matt McGinn</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Mike Dean</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Neil Lambert</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Nicolas Essig</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Pablo Hernandez</span></div>
+                        <div class="flex justify-between py-1 border-b border-slate-900/50"><span>Roxy Pope</span></div>
+                        <div class="flex justify-between py-1"><span>Tom Bailey</span></div>
+                    </div>
+                </div>
+
+            </div>
         </div>
 
         <!-- Bagian Tambahan & Hak Cipta Lisensi -->
@@ -377,14 +441,14 @@
                 <p data-key="banner-sub" class="text-xs text-slate-400">Dukungan penuh untuk Coldplay - A Sky Full Of Stars di YouTube</p>
             </div>
             
-            <!-- Banner Link Menuju YouTube OMV -->
+            <!-- Banner Link Menuju YouTube OMV (Tanpa animasi Pop Out) -->
             <a href="https://youtu.be/VPRjCeoBqrI?si=LCEJoNNEee9I8Bdv" target="_blank" rel="noopener noreferrer" 
-               class="block max-w-3xl mx-auto rounded-2xl overflow-hidden relative group shadow-2xl transition-all duration-500 hover:scale-[1.02] hover:shadow-indigo-500/20 aspect-[21/9] border border-slate-800">
+               class="custom-btn block max-w-3xl mx-auto rounded-2xl overflow-hidden relative group shadow-2xl aspect-[21/9] border border-slate-800">
                 
-                <!-- Google Drive Image Layer (Menggunakan Format Direct Link) -->
+                <!-- Google Drive Image Layer -->
                 <img src="https://lh3.googleusercontent.com/d/1N2xJESzIYKxezEwqzB-8VeCC7TYM723z" 
                      alt="[Spanduk Video Musik Resmi A Sky Full of Stars]" 
-                     class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+                     class="w-full h-full object-cover"
                      onerror="this.style.display='none'; document.getElementById('fallback-banner-decor').style.display='flex';">
                 
                 <!-- Gradasi Gelap Pelindung Teks & Fallback CSS -->
@@ -394,12 +458,12 @@
                             <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-red-600/90 text-white text-[10px] font-bold tracking-wider uppercase mb-2">
                                 <i data-lucide="youtube" class="w-3.5 h-3.5 fill-current"></i> YouTube OMV
                             </span>
-                            <h4 class="text-base md:text-2xl font-extrabold text-white tracking-tight group-hover:text-indigo-300 transition-colors">
+                            <h4 class="text-base md:text-2xl font-extrabold text-white tracking-tight">
                                 Coldplay - A Sky Full Of Stars (Official Video)
                             </h4>
                             <p data-key="banner-click" class="text-[10px] md:text-xs text-slate-300">Klik di sini untuk langsung diarahkan ke video asli</p>
                         </div>
-                        <div class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-lg group-hover:bg-indigo-500 group-hover:scale-110 transition-all duration-300">
+                        <div class="w-10 h-10 md:w-14 md:h-14 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-lg transition-colors">
                             <i data-lucide="play" class="w-5 h-5 md:w-6 md:h-6 fill-current translate-x-0.5"></i>
                         </div>
                     </div>
@@ -410,68 +474,93 @@
     </main>
 
     <!-- Footer -->
-    <footer class="w-full max-w-6xl mx-auto px-6 py-8 mt-12 z-10 border-t border-slate-900 flex flex-col gap-6">
+    <footer class="w-full max-w-6xl mx-auto px-6 py-8 mt-12 z-10 border-t border-slate-900 flex flex-col gap-8">
         
-        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
-            <!-- SISI KIRI: Media Sosial Griya Surya Indah Records dan Auraphone Records -->
-            <div class="flex flex-col items-center md:items-start gap-2">
-                <span data-key="footer-gsi-social" class="text-xs font-bold tracking-widest text-indigo-300/80 uppercase">Follow Griya Surya Indah Records dan Auraphone Records</span>
-                <div class="flex flex-col sm:flex-row items-center gap-4 mt-2">
-                    <!-- GSI Records Icons Group -->
-                    <div class="flex items-center gap-3">
-                        <a href="https://www.instagram.com/griyasuryaindahrecords?igsh=MW83MmZtZHRqa3Nkdg==" target="_blank" rel="noopener noreferrer" 
-                           class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="Instagram Griya Surya Indah Records">
-                            <!-- Custom SVG Instagram -->
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-                        </a>
-                        <a href="https://youtube.com/@griyasuryaindahrecords-rw19?si=DjDo-skYS22SYUp9" target="_blank" rel="noopener noreferrer" 
-                           class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="YouTube Griya Surya Indah Records">
-                            <!-- Custom SVG YouTube -->
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
-                        </a>
-                    </div>
-                    
-                    <div class="h-8 w-[1px] bg-slate-800 hidden sm:block"></div>
-                    
-                    <!-- Auraphone Records Instagram (With exclusive text label below) -->
-                    <div class="flex flex-col items-center gap-1">
-                        <a href="https://www.instagram.com/auraphonerecords/?utm_source=ig_web_button_share_sheet" target="_blank" rel="noopener noreferrer" 
-                           class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="Instagram Auraphone Records">
-                            <!-- Custom SVG Instagram for Auraphone -->
-                            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
-                        </a>
-                        <span class="text-[8px] tracking-[0.15em] font-bold text-slate-400 uppercase text-center block leading-none">Instagram Auraphone</span>
-                    </div>
+        <div class="flex flex-col lg:flex-row justify-between items-stretch gap-8">
+            <!-- SEKSI 1: Media Sosial Griya Surya Indah Records -->
+            <div class="flex-1 flex flex-col items-center lg:items-start gap-3">
+                <span data-key="footer-gsi-title" class="text-[11px] font-bold tracking-widest text-indigo-300 uppercase">Ikuti / FOLLOW Griya Surya Indah Records</span>
+                <div class="flex items-center gap-3">
+                    <!-- Instagram GSI -->
+                    <a href="https://www.instagram.com/griyasuryaindahrecords/" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="Instagram Griya Surya Indah Records">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
+                    </a>
+                    <!-- YouTube GSI -->
+                    <a href="https://youtube.com/@griyasuryaindahrecords-rw19?si=wL7vSAcqXlUjnVQG" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="YouTube Griya Surya Indah Records">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <!-- TikTok GSI -->
+                    <a href="https://www.tiktok.com/@griyasuryaindahrecords?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="TikTok Griya Surya Indah Records">
+                        <img src="https://lh3.googleusercontent.com/d/13QX1EvbHx29z6D0yqVuptzM3E0oMtlTd" alt="TikTok" class="w-5 h-5 object-contain">
+                    </a>
+                    <!-- Facebook GSI -->
+                    <a href="https://www.facebook.com/people/Griya-Surya-Indah-Record/pfbid0KUvZMzmBavdWYHbwXA1XfkcFb1NHLJVuXTNPLWqi99JV3WfoTFtZif5v88iqbUWpl/" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="Facebook Griya Surya Indah Records">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
+                    </a>
                 </div>
             </div>
 
-            <!-- SISI KANAN: Media Sosial Coldplay -->
-            <div class="flex flex-col items-center md:items-end gap-2">
-                <span data-key="footer-coldplay-social" class="text-xs font-bold tracking-widest text-slate-400 uppercase">Follow Coldplay</span>
+            <!-- GARIS PEMBATAS 1 -->
+            <div class="hidden lg:block w-[1px] bg-slate-800/80 self-stretch"></div>
+            <div class="block lg:hidden w-full h-[1px] bg-slate-800/40 my-1"></div>
+
+            <!-- SEKSI 2: Media Sosial Auraphone Records -->
+            <div class="flex-1 flex flex-col items-center lg:items-start gap-3">
+                <span data-key="footer-auraphone-title" class="text-[11px] font-bold tracking-widest text-indigo-300 uppercase">Ikuti / FOLLOW Auraphone Records</span>
                 <div class="flex items-center gap-3">
-                    <a href="https://www.tiktok.com/@coldplay?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" 
-                       class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="TikTok Coldplay">
-                        <!-- Custom SVG TikTok -->
-                        <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 3 15.68a6.33 6.33 0 0 0 10.64 4.5 6.3 6.3 0 0 0 2.26-4.82V8.42a8.21 8.21 0 0 0 4.7 1.72V6.69z"/></svg>
+                    <!-- Instagram Auraphone -->
+                    <a href="https://www.instagram.com/auraphonerecords?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="Instagram Auraphone Records">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
                     </a>
-                    <a href="https://youtube.com/@coldplay?si=uhkp1pRHVxHNfAgN" target="_blank" rel="noopener noreferrer" 
-                       class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="YouTube Coldplay">
-                        <!-- Custom SVG YouTube -->
+                    <!-- TikTok Auraphone -->
+                    <a href="https://www.tiktok.com/@auraphone.records?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="TikTok Auraphone Records">
+                        <img src="https://lh3.googleusercontent.com/d/13QX1EvbHx29z6D0yqVuptzM3E0oMtlTd" alt="TikTok" class="w-5 h-5 object-contain">
+                    </a>
+                    <!-- YouTube Auraphone -->
+                    <a href="https://youtube.com/@auraphonerecords?si=V1HrUSY5VpJ-5sw2" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="YouTube Auraphone Records">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
                     </a>
+                </div>
+            </div>
+
+            <!-- GARIS PEMBATAS 2 -->
+            <div class="hidden lg:block w-[1px] bg-slate-800/80 self-stretch"></div>
+            <div class="block lg:hidden w-full h-[1px] bg-slate-800/40 my-1"></div>
+
+            <!-- SEKSI 3: Media Sosial Coldplay -->
+            <div class="flex-1 flex flex-col items-center lg:items-end gap-3">
+                <span data-key="footer-coldplay-social" class="text-[11px] font-bold tracking-widest text-slate-400 uppercase">Follow Coldplay</span>
+                <div class="flex items-center gap-3">
+                    <!-- TikTok Coldplay -->
+                    <a href="https://www.tiktok.com/@coldplay?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="TikTok Coldplay">
+                        <img src="https://lh3.googleusercontent.com/d/13QX1EvbHx29z6D0yqVuptzM3E0oMtlTd" alt="TikTok" class="w-5 h-5 object-contain">
+                    </a>
+                    <!-- YouTube Coldplay -->
+                    <a href="https://youtube.com/@coldplay?si=uhkp1pRHVxHNfAgN" target="_blank" rel="noopener noreferrer" 
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="YouTube Coldplay">
+                        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M23.498 6.163a3.003 3.003 0 0 0-2.11-2.11C19.517 3.545 12 3.545 12 3.545s-7.517 0-9.388.507a3.003 3.003 0 0 0-2.11 2.11C0 8.033 0 12 0 12s0 3.967.502 5.837a3.003 3.003 0 0 0 2.11 2.11c1.871.507 9.388.507 9.388.507s7.517 0 9.388-.507a3.003 3.003 0 0 0 2.11-2.11C24 15.967 24 12 24 12s0-3.967-.502-5.837zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>
+                    </a>
+                    <!-- X / Twitter Coldplay -->
                     <a href="https://x.com/coldplay/" target="_blank" rel="noopener noreferrer" 
-                       class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="X (Twitter) Coldplay">
-                        <!-- Custom SVG X (formerly Twitter) -->
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="X (Twitter) Coldplay">
                         <svg class="w-3.5 h-3.5 fill-current" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
                     </a>
+                    <!-- Facebook Coldplay -->
                     <a href="https://www.facebook.com/coldplay" target="_blank" rel="noopener noreferrer" 
-                       class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="Facebook Coldplay">
-                        <!-- Custom SVG Facebook -->
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="Facebook Coldplay">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z"/></svg>
                     </a>
+                    <!-- Instagram Coldplay -->
                     <a href="https://www.instagram.com/coldplay?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" 
-                       class="w-10 h-10 rounded-full bg-slate-900/40 hover:bg-slate-800/60 border border-slate-800/50 hover:border-slate-700 transition-all duration-300 flex items-center justify-center text-slate-400 hover:text-white" title="Instagram Coldplay">
-                        <!-- Custom SVG Instagram -->
+                       class="custom-btn w-10 h-10 rounded-full bg-slate-900/40 border border-slate-800/50 flex items-center justify-center text-slate-400" title="Instagram Coldplay">
                         <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324zM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881z"/></svg>
                     </a>
                 </div>
@@ -518,7 +607,8 @@
                 "banner-title": "Tonton Video Musik Resminya",
                 "banner-sub": "Dukungan penuh untuk Coldplay - A Sky Full Of Stars di YouTube",
                 "banner-click": "Klik di sini untuk langsung diarahkan ke video asli",
-                "footer-gsi-social": "Follow Griya Surya Indah Records dan Auraphone Records",
+                "footer-gsi-title": "Ikuti / FOLLOW Griya Surya Indah Records",
+                "footer-auraphone-title": "Ikuti / FOLLOW Auraphone Records",
                 "footer-coldplay-social": "Follow Coldplay"
             },
             en: {
@@ -548,13 +638,14 @@
                 "banner-title": "Watch the Official Music Video",
                 "banner-sub": "Full support for Coldplay - A Sky Full Of Stars on YouTube",
                 "banner-click": "Click here to be redirected directly to the original video",
-                "footer-gsi-social": "Follow Griya Surya Indah Records and Auraphone Records",
+                "footer-gsi-title": "FOLLOW Griya Surya Indah Records",
+                "footer-auraphone-title": "FOLLOW Auraphone Records",
                 "footer-coldplay-social": "Follow Coldplay"
             },
             fr: {
                 "header-credit": "CRÉDITS VIDÉO OFFICIELS",
                 "hero-badge": "Hommage & Appréciation Artistique",
-                "hero-desc": "Cette page a été spécialement créée pour exprimer la plus haute appréciation à Coldplay et à toute l'équipe de production pour cette œuvre extraordinaire utilisée dans ma vidéo YouTube (Happy New Year 2026 - @griyasuryaindahrecords-rw19).",
+                "hero-desc": "Cette page a été spécialement créée pour exprimer la plus haute appréciation à Coldplay et à toute l'équipe de production untuk karya luar biasa ini yang digunakan di dalam video YouTube saya (Happy New Year 2026 - @griyasuryaindahrecords-rw19).",
                 "btn-all": "Tous les Crédits",
                 "btn-writers": "Auteurs",
                 "btn-producers": "Producteurs",
@@ -578,16 +669,16 @@
                 "banner-title": "Regardez le Clip Vidéo Officiel",
                 "banner-sub": "Soutien total à Coldplay - A Sky Full Of Stars sur YouTube",
                 "banner-click": "Cliquez ici pour être directement redirigé vers la vidéo originale",
-                "footer-gsi-social": "Suivre Griya Surya Indah Records et Auraphone Records",
+                "footer-gsi-title": "SUIVRE Griya Surya Indah Records",
+                "footer-auraphone-title": "SUIVRE Auraphone Records",
                 "footer-coldplay-social": "Suivre Coldplay"
             }
         };
 
         // Fungsi Deteksi & Terapkan Bahasa Perangkat
         function autoDetectLanguage() {
-            // Membaca bahasa sistem browser (contoh: "id", "id-ID", "en-US", "fr-FR")
             const userLang = (navigator.language || navigator.userLanguage).toLowerCase();
-            let selectedLang = 'en'; // Default ke Bahasa Inggris jika bahasa tidak didukung
+            let selectedLang = 'en';
 
             if (userLang.startsWith('id')) {
                 selectedLang = 'id';
@@ -595,7 +686,6 @@
                 selectedLang = 'fr';
             }
 
-            // Terapkan translasi ke elemen ber-attribute data-key
             const elements = document.querySelectorAll('[data-key]');
             elements.forEach(el => {
                 const key = el.getAttribute('data-key');
@@ -610,43 +700,115 @@
             autoDetectLanguage();
             lucide.createIcons();
             initStars();
+            initTouchHandlers(); // Daftarkan sistem sentuhan cepat HP
         });
 
 
-        // === FITUR KEAMANAN: ANTI-INSPECT ELEMENT & ANTI COPY-PASTE ===
+        // === SISTEM POINTER EVENTS ZERO-LAG (ANTI STUCK / ANTI HIGHLIGHT MENEMPEL) ===
+        function initTouchHandlers() {
+            const updateInteractiveElements = () => {
+                const elements = document.querySelectorAll('.custom-btn');
+                elements.forEach(el => {
+                    if (el.dataset.pointerBound) return;
+                    el.dataset.pointerBound = "true";
+
+                    const pressStart = () => {
+                        el.classList.add('is-pressed');
+                    };
+
+                    const pressEnd = () => {
+                        el.classList.remove('is-pressed');
+                        el.blur();
+                        if (document.activeElement === el) {
+                            document.activeElement.blur();
+                        }
+                    };
+
+                    // Pointer Events menyatukan interaksi sentuh HP dan klik mouse secara instan
+                    el.addEventListener('pointerdown', pressStart, { passive: true });
+                    el.addEventListener('pointerup', pressEnd, { passive: true });
+                    el.addEventListener('pointercancel', pressEnd, { passive: true });
+                    el.addEventListener('pointerleave', pressEnd, { passive: true });
+                    
+                    // Fallback pengaman cadangan
+                    el.addEventListener('click', pressEnd);
+                    el.addEventListener('blur', pressEnd);
+                });
+            };
+
+            updateInteractiveElements();
+
+            // Memantau perubahan DOM agar kelas dinamis pada tombol filter tetap mendapatkan penanganan touch yang sama
+            const observer = new MutationObserver(updateInteractiveElements);
+            observer.observe(document.body, { childList: true, subtree: true });
+        }
+
+
+        // === BESPOKE SCROLL ENGINE: CUBIC EASE-IN-OUT (ORGANIK & ULTRA-SMOOTH) ===
+        let scrollAnimationId = null;
+
+        function smoothScrollToElement(targetElement, duration = 800) {
+            // Batalkan animasi scroll yang sedang berjalan jika ada
+            if (scrollAnimationId) {
+                cancelAnimationFrame(scrollAnimationId);
+            }
+
+            const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - 80; // Offset Spacing atas
+            const startPosition = window.pageYOffset;
+            const distance = targetPosition - startPosition;
+            let startTime = null;
+
+            function easeInOutCubic(t, b, c, d) {
+                t /= d / 2;
+                if (t < 1) return c / 2 * t * t * t + b;
+                t -= 2;
+                return c / 2 * (t * t * t + 2) + b;
+            }
+
+            function animateScroll(currentTime) {
+                if (startTime === null) startTime = currentTime;
+                const timeElapsed = currentTime - startTime;
+
+                const nextScrollPosition = easeInOutCubic(timeElapsed, startPosition, distance, duration);
+                window.scrollTo(0, nextScrollPosition);
+
+                if (timeElapsed < duration) {
+                    scrollAnimationId = requestAnimationFrame(animateScroll);
+                } else {
+                    window.scrollTo(0, targetPosition); // Penjajaran akhir presisi
+                    scrollAnimationId = null;
+                }
+            }
+
+            scrollAnimationId = requestAnimationFrame(animateScroll);
+        }
+
+
+        // === FITUR KEAMANAN: ANTI-INSPECT ELEMENT & ANTI COPY-PASTE (WAJIB AKTIF 100%) ===
         
         // 1. Matikan klik kanan sepenuhnya
         document.addEventListener('contextmenu', function(e) {
             e.preventDefault();
         }, false);
 
-        // 2. Blokir kombinasi tombol pintas developer (F12, Ctrl+Shift+I/J/C, Ctrl+U)
+        // 2. Blokir kombinasi tombol pintas developer (F12, Ctrl+Shift+I/J/C, Ctrl+U, Ctrl+S)
         document.addEventListener('keydown', function(e) {
-            // Blokir tombol F12 (Kode 123)
             if (e.keyCode === 123) {
                 e.preventDefault();
                 return false;
             }
-            
-            // Blokir Ctrl+Shift+I (Inspect), Ctrl+Shift+C (Inspect Element Pointer), Ctrl+Shift+J (Console)
             if (e.ctrlKey && e.shiftKey && (e.keyCode === 73 || e.keyCode === 67 || e.keyCode === 74)) {
                 e.preventDefault();
                 return false;
             }
-            
-            // Blokir Ctrl+U (Lihat Source Code / View Source)
             if (e.ctrlKey && e.keyCode === 85) {
                 e.preventDefault();
                 return false;
             }
-
-            // Blokir Ctrl+S (Simpan Halaman Web)
             if (e.ctrlKey && e.keyCode === 83) {
                 e.preventDefault();
                 return false;
             }
-
-            // Dukungan tombol Command pada sistem macOS (Cmd + Option + I / C / J / U)
             if (e.metaKey && e.altKey && (e.keyCode === 73 || e.keyCode === 67 || e.keyCode === 74 || e.keyCode === 85)) {
                 e.preventDefault();
                 return false;
@@ -680,39 +842,59 @@
             }
         }
 
-        // Fungsi Filter Interaktif
+        // === FUNGSI FILTER INTERAKTIF DENGAN SCROLL SMOOTH DAN TRANSISI MULUS ===
         function filterCredits(category) {
             const cards = document.querySelectorAll('.credit-card');
             const buttons = document.querySelectorAll('.filter-btn');
 
-            // Ubah gaya tombol filter yang aktif
+            // 1. Reset tombol filter (memelihara kelas custom-btn agar fungsi tap tetap bekerja)
             buttons.forEach(btn => {
-                btn.classList.remove('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/20');
-                btn.classList.add('bg-slate-900/60', 'text-slate-300', 'border', 'border-slate-800');
+                btn.className = "filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-slate-900/60 text-slate-300 border border-slate-800 hover:border-slate-700";
             });
 
-            // Beri efek tombol aktif pada tombol terpilih
+            // 2. Aktifkan tombol yang terpilih
             const activeBtn = event.currentTarget || document.querySelector(`[onclick="filterCredits('${category}')"]`);
             if (activeBtn) {
-                activeBtn.classList.remove('bg-slate-900/60', 'text-slate-300', 'border', 'border-slate-800');
-                activeBtn.classList.add('bg-indigo-600', 'text-white', 'shadow-lg', 'shadow-indigo-600/20');
+                activeBtn.className = "filter-btn custom-btn px-4 py-2 rounded-full text-xs font-semibold tracking-wider transition-all duration-300 bg-indigo-600 text-white shadow-lg shadow-indigo-600/20";
             }
 
-            // Saring kartu
+            // 3. Gulirkan layar menggunakan kustomisasi Cubic-bezier Easing Engine
+            const creditsSection = document.getElementById('credits-section');
+            if (creditsSection) {
+                smoothScrollToElement(creditsSection, 850); // Kecepatan scroll 850ms yang sangat elegan & lembut
+            }
+
+            // 4. Proses pemfilteran kartu dengan transisi CSS anti-kaku
             cards.forEach(card => {
                 const cardCat = card.getAttribute('data-category');
-                if (category === 'all' || cardCat === category) {
+                const isMatch = (category === 'all' || cardCat === category);
+
+                if (isMatch) {
+                    // Batalkan antrean "hide" jika ada untuk menghindari gangguan transisi saat diklik cepat
+                    if (card.dataset.hideTimeout) {
+                        clearTimeout(parseInt(card.dataset.hideTimeout));
+                        card.removeAttribute('data-hide-timeout');
+                    }
+                    
                     card.style.display = 'block';
-                    setTimeout(() => {
-                        card.style.opacity = '1';
-                        card.style.transform = 'translateY(0) scale(1)';
-                    }, 50);
+                    
+                    // Trigger reflow agar animasi CSS terbaca sebelum opacity berubah
+                    void card.offsetHeight; 
+                    
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0) scale(1)';
                 } else {
                     card.style.opacity = '0';
-                    card.style.transform = 'translateY(10px) scale(0.95)';
-                    setTimeout(() => {
-                        card.style.display = 'none';
-                    }, 300);
+                    card.style.transform = 'translateY(15px) scale(0.95)';
+                    
+                    // Sembunyikan elemen setelah durasi transisi (300ms) selesai agar layout tidak bergeser kasar
+                    if (!card.dataset.hideTimeout && card.style.display !== 'none') {
+                        const timeoutId = setTimeout(() => {
+                            card.style.display = 'none';
+                            card.removeAttribute('data-hide-timeout');
+                        }, 300);
+                        card.dataset.hideTimeout = timeoutId;
+                    }
                 }
             });
         }
